@@ -1,25 +1,81 @@
-import logo from './logo.svg';
+import { useState, useMemo } from 'react';
+import { useTodos } from './hooks/useTodos';
+import AddTodo from './components/AddTodo';
+import FilterBar from './components/FilterBar';
+import TodoList from './components/TodoList';
 import './App.css';
 
-function App() {
+const DEFAULT_FILTERS = { name: '', status: 'all', dueDateFrom: '', dueDateTo: '' };
+
+function applyFilters(todos, filters) {
+  return todos.filter(todo => {
+    if (filters.name && !todo.title.toLowerCase().includes(filters.name.toLowerCase())) {
+      return false;
+    }
+    if (filters.status !== 'all' && todo.status !== filters.status) {
+      return false;
+    }
+    if (filters.dueDateFrom) {
+      if (!todo.dueDate || todo.dueDate < filters.dueDateFrom) return false;
+    }
+    if (filters.dueDateTo) {
+      if (!todo.dueDate || todo.dueDate > filters.dueDateTo) return false;
+    }
+    return true;
+  });
+}
+
+export default function App() {
+  const { todos, addTodo, toggleTodo, deleteTodo } = useTodos();
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+
+  const filteredTodos = useMemo(() => applyFilters(todos, filters), [todos, filters]);
+
+  const stats = useMemo(() => ({
+    total: todos.length,
+    pending: todos.filter(t => t.status === 'pending').length,
+    completed: todos.filter(t => t.status === 'completed').length,
+  }), [todos]);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="app">
+      <header className="header">
+        <div className="header-inner">
+          <div className="brand">
+            <span className="brand-icon">&#10003;</span>
+            <h1>TodoApp</h1>
+          </div>
+          <div className="stats">
+            <div className="stat">
+              <span className="stat-value">{stats.total}</span>
+              <span className="stat-label">Total</span>
+            </div>
+            <div className="stat">
+              <span className="stat-value pending">{stats.pending}</span>
+              <span className="stat-label">Pending</span>
+            </div>
+            <div className="stat">
+              <span className="stat-value done">{stats.completed}</span>
+              <span className="stat-label">Done</span>
+            </div>
+          </div>
+        </div>
       </header>
+
+      <main className="main">
+        <AddTodo onAdd={addTodo} />
+        <FilterBar
+          filters={filters}
+          onChange={setFilters}
+          total={todos.length}
+          filtered={filteredTodos.length}
+        />
+        <TodoList
+          todos={filteredTodos}
+          onToggle={toggleTodo}
+          onDelete={deleteTodo}
+        />
+      </main>
     </div>
   );
 }
-
-export default App;

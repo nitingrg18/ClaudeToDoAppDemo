@@ -1,0 +1,102 @@
+.bar {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 1;
+}
+
+.search {
+  padding: 8px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  min-width: 180px;
+  background: #fafafa;
+  transition: border-color 0.2s;
+}
+
+.search:focus {
+  border-color: #6c63ff;
+  background: #fff;
+}
+
+.select {
+  padding: 8px 12px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  background: #fafafa;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  color: #1a1a2e;
+}
+
+.select:focus {
+  border-color: #6c63ff;
+}
+
+.dateGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dateGroup label {
+  font-size: 0.82rem;
+  color: #777;
+  font-weight: 500;
+}
+
+.dateInput {
+  padding: 8px 10px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  outline: none;
+  background: #fafafa;
+  transition: border-color 0.2s;
+  color: #1a1a2e;
+}
+
+.dateInput:focus {
+  border-color: #6c63ff;
+}
+
+.clear {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clear:hover {
+  border-color: #e53e3e;
+  color: #e53e3e;
+}
+
+.count {
+  font-size: 0.85rem;
+  color: #999;
+  white-space: nowrap;
+}
