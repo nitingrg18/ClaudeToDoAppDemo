@@ -3,6 +3,7 @@ import { useTodos } from './hooks/useTodos';
 import AddTodo from './components/AddTodo';
 import FilterBar from './components/FilterBar';
 import TodoList from './components/TodoList';
+import LoginPage from './components/LoginPage';
 import './App.css';
 
 const DEFAULT_FILTERS = { name: '', status: 'all', dueDateFrom: '', dueDateTo: '' };
@@ -25,7 +26,12 @@ function applyFilters(todos, filters) {
   });
 }
 
+function getStoredUser() {
+  return localStorage.getItem('todo_logged_in_user') || null;
+}
+
 export default function App() {
+  const [loggedInUser, setLoggedInUser] = useState(getStoredUser);
   const { todos, addTodo, toggleTodo, deleteTodo } = useTodos();
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
 
@@ -36,6 +42,20 @@ export default function App() {
     pending: todos.filter(t => t.status === 'pending').length,
     completed: todos.filter(t => t.status === 'completed').length,
   }), [todos]);
+
+  function handleLogin(username) {
+    localStorage.setItem('todo_logged_in_user', username);
+    setLoggedInUser(username);
+  }
+
+  function handleLogout() {
+    localStorage.removeItem('todo_logged_in_user');
+    setLoggedInUser(null);
+  }
+
+  if (!loggedInUser) {
+    return <LoginPage onLogin={handleLogin} />;
+  }
 
   return (
     <div className="app">
@@ -58,6 +78,10 @@ export default function App() {
               <span className="stat-value done">{stats.completed}</span>
               <span className="stat-label">Done</span>
             </div>
+          </div>
+          <div className="user-bar">
+            <span className="username">Hi, {loggedInUser}</span>
+            <button className="logout-btn" onClick={handleLogout}>Sign Out</button>
           </div>
         </div>
       </header>
